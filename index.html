@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shortcut Belajar SNBT – Link & Galeri</title>
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --card:#111827;        /* gray-900 */
+      --muted:#94a3b8;       /* slate-400 */
+      --text:#e5e7eb;        /* gray-200 */
+      --accent:#22c55e;      /* green-500 */
+      --accent-2:#16a34a;    /* green-600 */
+      --link:#60a5fa;        /* blue-400 */
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Topbar */
+    .topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(17,24,39,.95), rgba(17,24,39,.70));backdrop-filter: blur(6px);border-bottom:1px solid rgba(148,163,184,.15)}
+    .wrap{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:16px}
+    .brand{font-weight:700;letter-spacing:.3px}
+    .brand .dot{color:var(--accent)}
+    .spacer{flex:1}
+    .nav{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{appearance:none;border:0;cursor:pointer;padding:10px 14px;border-radius:14px;background:#0b1220;color:var(--text);box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:8px;transition:transform .06s ease, background .2s ease}
+    .btn:hover{transform:translateY(-1px);background:#0e172a}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#07110e}
+    .btn.primary:hover{filter:brightness(1.05)}
+
+    /* Layout */
+    .container{max-width:1100px;margin:24px auto;padding:0 18px 40px}
+    .section{margin:18px 0}
+    .card{background:var(--card);border:1px solid rgba(148,163,184,.15);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+    .grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:14px}
+    @media(min-width:640px){.grid{grid-template-columns:repeat(2, minmax(0,1fr))}}
+    @media(min-width:960px){.grid{grid-template-columns:repeat(3, minmax(0,1fr))}}
+
+    h1,h2,h3{margin:0 0 10px}
+    h1{font-size:1.4rem}
+    h2{font-size:1.05rem;color:#cbd5e1}
+    p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+
+    /* Link groups */
+    .group details{background:#0d1324;border:1px solid rgba(148,163,184,.15);border-radius:14px;overflow:hidden}
+    .group summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;display:flex;align-items:center;gap:10px}
+    .group summary::marker{display:none}
+    .group .content{padding:12px 16px 16px;border-top:1px dashed rgba(148,163,184,.25)}
+    .links{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:8px}
+    @media(min-width:700px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .link-item{display:flex;align-items:flex-start;gap:10px;background:#0b1220;border:1px solid rgba(148,163,184,.12);padding:10px;border-radius:12px}
+    .tag{font-size:.75rem;background:rgba(34,197,94,.15);color:#86efac;padding:2px 8px;border-radius:999px;border:1px solid rgba(34,197,94,.3)}
+
+    /* Gallery */
+    .gallery{display:none}
+    .gallery.active{display:block}
+    .home.active{display:block}
+    .home{display:block}
+
+    .viewer{position:relative;background:#0b1220;border:1px solid rgba(148,163,184,.15);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:10px}
+    .viewer .frame{position:relative;overflow:hidden;border-radius:14px;min-height:260px;display:flex;align-items:center;justify-content:center}
+    .viewer img{max-width:100%;max-height:70vh;display:block;border-radius:12px}
+    .viewer .navbtn{position:absolute;top:50%;transform:translateY(-50%);padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:#0b1220;cursor:pointer}
+    .viewer .prev{left:10px}
+    .viewer .next{right:10px}
+
+    .thumbs{display:flex;gap:8px;overflow:auto;padding-bottom:2px}
+    .thumbs img{height:54px;width:auto;border-radius:10px;opacity:.7;border:2px solid transparent;cursor:pointer}
+    .thumbs img.active{opacity:1;border-color:var(--accent)}
+
+    .pillbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    .pill{padding:8px 12px;border-radius:999px;background:#0b1220;border:1px solid rgba(148,163,184,.2)}
+
+    .foot{opacity:.7;text-align:center;margin-top:26px;font-size:.86rem}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">Shortcut Belajar <span class="dot">•</span> SNBT/TKA</div>
+      <div class="spacer"></div>
+      <nav class="nav">
+        <button class="btn" id="btnHome">🏠 Home</button>
+        <button class="btn" id="btnGallery">🖼️ Gambar</button>
+        <a class="btn primary" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ Ke Atas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME / LINK SHORTCUTS -->
+    <section id="home" class="home active">
+      <div class="section">
+        <h1>Semua Shortcut Link (otomatis buka tab baru)</h1>
+        <div class="pillbar">
+          <span class="pill">Sumber: kompilasi user</span>
+          <span class="pill">Belajar Mandiri</span>
+          <span class="pill">SNBT • TKA • TPS</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Grup 1: Rumus & Kumpulan Tryout -->
+        <div class="group card">
+          <details open>
+            <summary>📘 Rumus & Kumpulan Tryout</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1RuuLP5Y2KNHmsXPTiJ6JVGJtbc_1JS9a/view"><span class="tag">Rumus MTK</span> Kumpulan Rumus Matematika</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1xAxI1C2OWb4mCAbY5Y9zB_C2-FsGNizj"><span class="tag">Tryout</span> GDrive Kumpulan Tryout</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/16m8bb58ZjErelvDxwG4A8yJp-WkgIb03/view"><span class="tag">UTBK 2022</span> Soal Asli UTBK 2022</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 2: PK & PM -->
+        <div class="group card">
+          <details>
+            <summary>🧠 PK & PM (Per Materi + Latsol)</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1KB_DNnsA7jaJvznwUGP-LtwJY6setjv-"><span class="tag">Folder</span> Latihan Soal PK & PM per Materi</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1MDEC_y9T-DcNWtawcLbXAEb6_BbsvHKC"><span class="tag">Latsol</span> PK PM #1</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/148qXziHGLmCoN4f2h915t95EPM6wocdZ"><span class="tag">Latsol</span> PK PM #2</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1-I3dNItgUvLE9HFGDOzRqpgPcL6UsP1B"><span class="tag">Latsol</span> PK PM #3</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1_h5CzU1duwnBghyb81U4XcwZH822vuiB/view?usp=sharing"><span class="tag">PDF</span> PK PM #4 (file)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1jGKCx0ri4307g9Ys9kkB0PhXuznPEcao/view?usp=drivesdk"><span class="tag">PU</span> Latsol PU</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 3: Fundamental & Operasi Hitung -->
+        <div class="group card">
+          <details>
+            <summary>🧮 Fundamental Matematika & Operasi Hitung</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/102gNdoSTrloMJBH-aCrA2vvSt-bAjht9/view?usp=drivesdk"><span class="tag">Latsol</span> Pecahan (latihan)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1E4IfYgoOzjvnmtRC_CMafYiK4yTMf_d4/view?usp=drivesdk"><span class="tag">E-book</span> Materi Pecahan</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1-QTcGj8rqupksSoI1j2g9e3tOJRL4Kll/view?usp=drivesdk"><span class="tag">Latsol</span> 100 Soal Operasi Hitung (PEMDAS)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1_TZWxDyCamKXvhftSJQZvZE-r9NBAjpz/view?usp=drivesdk"><span class="tag">TO</span> Soal TO SNBT</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 4: Bahasa & EYD -->
+        <div class="group card">
+          <details>
+            <summary>📝 Bahasa Indonesia & EYD</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/17LD1XFrR4pr2Aesi11u0HkHiDwX44Hkm/view?usp=drivesdk"><span class="tag">Buku</span> Ejaan</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1ighh34-b1QfQ38RJBbOfiSvSm662y5TTo/view?usp=drivesdk"><span class="tag">Buku</span> Bentuk & Pilihan Kata</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1Smow2fVKRE6ZZGVTG64mCECnvvPyySeS/view?usp=drivesdk"><span class="tag">Buku</span> Kalimat</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1lN1evPN4zh3SevPdNxmb_1-9TarRe0qz/view?usp=drivesdk"><span class="tag">Buku</span> Paragraf</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1EFDFCdixTJ3N_BAof0OMnbamb73HuXdc/view?usp=drivesdk"><span class="tag">Buku</span> Tata Istilah</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1Ox2BOqv3b521rKjfOBd2PUUzIk4VRhov/view?usp=drivesdk"><span class="tag">EYD V</span> Ejaan (PDF)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://ejaan.kemdikbud.go.id/"><span class="tag">Website</span> EYD V – Kemdikbud</a>
+
+              <a class="link-item" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfGWe7TUs4K7O0WKYOqqtZn6Ry05xIiDuQewGNtcg6sCFtcog/viewform"><span class="tag">Kuis</span> PBM Kata Baku</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSeBj8-tW9fM-KXVSFGCIwaa4khbt-xeQ9MxC9j8aWvNQuCn5w/viewform"><span class="tag">Kuis</span> Kata Tidak Baku</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfHmZxKBj8T0uope80qJDcAY3yWQj2kbyd27X-bLwsmdCbTvg/viewform"><span class="tag">Kuis</span> Huruf Kapital</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 5: Playlist Video -->
+        <div class="group card">
+          <details>
+            <summary>▶️ Playlist Video Belajar</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLbPCMwjsM_E3HCMVeuJ23BVEfqSSFQcAz&si=0EGq9b_Ch2SdFqH-"><span class="tag">UTBK</span> Playlist papan tulis (UTBK)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LPJDunxjBOU0knXcBhbvJ1G"><span class="tag">Math</span> Fundamental Matematika</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LPnITvrZvQ_yR5FnY6TTFiU"><span class="tag">Logika</span> Fundamental Logika</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLEWY3B_Sl6lE7k-Wldsn4vXPG8c2m0pS9"><span class="tag">Bahasa</span> Fundamental Bahasa</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LODiuJ0tHgrIMLeozqQakGM"><span class="tag">PK</span> Pengetahuan Kuantitatif</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LOPt4mtAcQwbWpD2y1QLJdr"><span class="tag">PM</span> Penalaran Matematika</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LPdFISsxrircxNkJZ4DTKuz"><span class="tag">PBM/PPU</span> PBM & PPU</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LNXEln1sgp7UlJrlIeTDog"><span class="tag">PU</span> Penalaran Umum</a>
+
+              <!-- TKA Saintek & Soshum Playlist ringkas -->
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLKwoWAksYQ1IEg7l76YU17q4543gX_ip-">
+                <span class="tag">Kimia</span> TKA Saintek – Kimia
+              </a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLKwoWAksYQ1LAQJMfjLUcf78UlqvLXy5E">
+                <span class="tag">Fisika</span> TKA Saintek – Fisika
+              </a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LPxzUTCQN4xTxwXn5_C4EQ-">
+                <span class="tag">Biologi</span> TKA Saintek – Biologi
+              </a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLKwoWAksYQ1LmBRPH4SProXiuSF9-0nld">
+                <span class="tag">Mat IPA</span> Matematika IPA
+              </a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LPaVxhi51gneAszSGIh1Kff">
+                <span class="tag">Ekonomi</span> TKA Soshum – Ekonomi
+              </a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LPCi5LiXtTVy4svSo4Ogvro">
+                <span class="tag">Sejarah</span> TKA Soshum – Sejarah
+              </a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLKwoWAksYQ1KsP_pufzyd7X0NMU1DRaKk">
+                <span class="tag">Geografi</span> TKA Soshum – Geografi
+              </a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLPtbHTXes2LN8mDnVvu_OISwo0Yln_WUq">
+                <span class="tag">Sosiologi</span> TKA Soshum – Sosiologi
+              </a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 6: Tes & Simulasi -->
+        <div class="group card">
+          <details>
+            <summary>🧪 Tes & Simulasi</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://www.alternatifa.com/placementtest/list/2"><span class="tag">Gratis</span> Tes Fundamental – Alternatifa</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://pusmendik.kemendikdasmen.go.id/tka/simulasi_tka"><span class="tag">Resmi</span> Simulasi TKA – Pusmendik</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://campus.quipper.com/aptitude_test"><span class="tag">Minat Bakat</span> Quipper Aptitude Test</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://app.ruangguru.com/tmb"><span class="tag">Minat Bakat</span> Ruangguru Ver.</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 7: Drilling & Catatan -->
+        <div class="group card">
+          <details>
+            <summary>📚 Drilling & Catatan</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1nzBZf4KY2UNLEzTHWDYsyYpWM5OZ0ipZ"><span class="tag">Folder</span> Latsol UTBK (Umum)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/16VGG7pAUTCE-GXlg-E9wJ8ohEhkF7-yz/view?usp=drivesdk"><span class="tag">100 Soal</span> Drilling Kuantitatif</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/16Z2K4vdk6h6GmrtOqjPR_B_nq9mapSW9/view?usp=drivesdk"><span class="tag">Pembahasan</span> Drilling Kuantitatif</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/mobile/folders/1__a_6LxhPIRI8tuUw_Ewb1PeuS6l3e8q?usp=sharing"><span class="tag">Catatan</span> SNBT INTEN</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 8: Latihan per Subtest (ringkas, banyak link) -->
+        <div class="group card">
+          <details>
+            <summary>🧩 Latihan & Pembahasan – Per Subtest</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1Of_9kCk2GAbKnSIjXImdKQhYOWNA6UWc"><span class="tag">Lit. Indo</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1OsovuA1XQgjxNuqp0F92Yinw3IEIfpPd"><span class="tag">Lit. Inggris</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1Oh8q4-DqJKrar8LRrO_gbyjOXG1tkUYV"><span class="tag">PBM</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1Oq6FE6cFRaeIVMJE80EVHRCruHnqeq8q"><span class="tag">PPU</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1Ou98oituXTQB8zVTAEZdD8ePFg0QUuQC"><span class="tag">PK & PM</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1OiKNXLrRr9yrx94vzwI0exBMy2f6O6Uw"><span class="tag">PU</span> Folder</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 9: Ringkasan Materi (Quipper, Eduka, dll) -->
+        <div class="group card">
+          <details>
+            <summary>🗂️ Rangkuman Materi & Bank Soal (Platform)</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=19u2dymM4TQLLcqKpubj0DLMXSDGVl4di"><span class="tag">Quipper</span> Soshum</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1ol635xxawywGVTFkowYfbcka9tIZFILe"><span class="tag">Quipper</span> (lainnya)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1-ybfqrhkNIoHIZBLDK3a5LzBZ1tJ8R7e/view?usp=drivesdk"><span class="tag">Quipper</span> Saintek (PDF)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1NeC99nczetCDLwleYnc4jXJClLWyB75d"><span class="tag">Quipper</span> TPS</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1pqMvX7kxkh-2Wx4NIFTtKXwv4Ilp5GRh"><span class="tag">Eduka</span> TPS</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=15g8jus3YNKcvNpGK3xxI7A2Vzj7VHxkh"><span class="tag">Matdas</span> Ringkasan</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1mCHDRo9ueeaO4SIeiiWvjYLVWYNK7HPi"><span class="tag">Soshum</span> Ringkasan</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1oRfywnbF8icmIk2qr2awPwaZFcgBq-nB"><span class="tag">Eduka</span> Soshum + TPS</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1DoDUrLi6mGXFr32KoJFc7pLEaFLHUsDn?usp=sharing"><span class="tag">Bank Soal</span> TKA Saintek & Soshum</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 10: Latsol Platform (banyak) - ringkas -->
+        <div class="group card">
+          <details>
+            <summary>🏷️ Latsol Platform (Zenius, GO, NF, Edulab, dkk)</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1Xj8kDKs19qcBAi0q1m4idiYPrha9_SJD"><span class="tag">Zenius</span> Soshum & TPS</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1i_CKZzG9b4ITy-huo_I7uKBQ1Oh39Lyp"><span class="tag">Zeniora</span> TPS</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=10PhI-SbaCfJcs6TK_Jzb1V0pc8_C0G5w"><span class="tag">Eduka</span> Soshum</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1nRJBpJv0VhUMWWRmwHA5qBWZkWdkft27"><span class="tag">GO</span> Soshum</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=10FVFJEP9SxqiJyMZUiwzyvXFp5dHvFy3"><span class="tag">Edulab</span> Saintek</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1D3dkd0TOcO0hE0uECznrIZdo0OHL3hjy"><span class="tag">NF</span> Saintek</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/mobile/folders/1n2z5N7nW4Yu4hik_mX-OjBVCJBBiW44i?usp=sharing"><span class="tag">Zenius</span> Saintek (10–12)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1oK6AoWgonu7RR_RERqhDrEZ2HFc1eZ5j"><span class="tag">INTEN</span> TPS + Soshum (dikit)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1b_6Zsu44AJTd22yuKR9-Cfa-QkKx1gHf"><span class="tag">EDUCATE</span> TPS</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1HAZnh4HTG7MvvHNu1xT_PBUIEJk2wEkm"><span class="tag">EDUKALOKA</span> TPS</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1NLqiRrliNElHvZ2qVeob4fT4Szjm9WxS/view?usp=drivesdk"><span class="tag">EDUKA</span> TPS (PDF)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/folderview?id=1hx-yAvSUlE_TYkRSh4bgqkRHChdRaj7Q"><span class="tag">WANGSIT</span> TPS + Soshum</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 11: Simak/UM Mandiri (ringkas) -->
+        <div class="group card">
+          <details>
+            <summary>🏫 Latsol SNBT/UM – SIMAK UI, UTUL UGM, dll</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1AAm17_SWJZmj0QYYA6uxr9S96oJuT_af"><span class="tag">SIMAK UI</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1_tDyTnCvpHhMIB_7mJqKrQtYH3Ki2J_a/view?usp=drivesdk"><span class="tag">SIMAK UI</span> File</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1CO69o6a_4G5H3HR2WIl034YNL3pYcupk"><span class="tag">UTUL UGM</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1aAPes-8hy5Q21QEmSSbo0zMXMO3n09-Z"><span class="tag">UM UNDIP</span> Folder</a>
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 12: Campuran Kampus (ringkas) -->
+        <div class="group card">
+          <details>
+            <summary>🎓 G-Drive Belajar Mandiri (per Kampus)</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/u/0/folders/1SD5bwcfrwztobX3WnRGCbSm8ETOzYRh4"><span class="tag">SIMAK UI</span> Set 1</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/u/0/folders/13sfgg8HFBmlx7WT_LxRKbLiIVzfxzeQt"><span class="tag">UGM</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/u/0/folders/1_G44-4DzBo2drq_TK9M8d5_ZESByPJnC"><span class="tag">ITB</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/u/0/folders/150S4PSB5Y0rmzX-redPCj3rTvrprJY-H"><span class="tag">UNJ</span> Folder</a>
+              <a class="link-item" target="_blank" rel="noopener" href="http://www.mediafire.com/file/z86u1wiijfu0889/UM_Brawijaya.zip/file"><span class="tag">UB</span> UM Brawijaya (ZIP)</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/drive/u/0/folders/1vTQXCYSjxHEH0CJgd5zIe-mB4DzXWYLH?usp=sharing"><span class="tag">UPI</span> Folder</a>
+              <!-- Tambahkan kampus lain dari daftar sesuai kebutuhan -->
+            </div>
+          </details>
+        </div>
+
+        <!-- Grup 13: Paket TKA Saintek/Soshum ringkas -->
+        <div class="group card">
+          <details>
+            <summary>🔬📊 TKA – Saintek & Soshum (contoh set)</summary>
+            <div class="content links">
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/15R53u8FQHoTb9-V47sQi6YaXAqZ_OwVl/view?usp=drivesdk"><span class="tag">MTK IPA</span> Soal</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1prdnYBeAe-3SjUzYwiCWori7pi3VfcKy/view?usp=drivesdk"><span class="tag">MTK IPA</span> Kunci</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1QRziYEPDSbJn3YOQy2f_eIL9iGWJXtAI/view?usp=drivesdk"><span class="tag">Biologi</span> Soal</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1fC-s2iqIHo8KMZ-UPbL35YYJAgfZCGaJ/view?usp=drivesdk"><span class="tag">Biologi</span> Kunci</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1x9M5xglm9lzTD2XXKSV_V88CmHz2HKy4/view?usp=drivesdk"><span class="tag">Ekonomi</span> Soal</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/18xlHdTEHeTqds4Ty4RLA1URrdxNmRU6y/view?usp=drivesdk"><span class="tag">Ekonomi</span> Kunci</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1CL1eQJM_3noYzM4s2XhBfIAnizWHSJq_/view?usp=drivesdk"><span class="tag">Geografi</span> Soal</a>
+              <a class="link-item" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1Sj8Yk5mUwPNRJKLNeL5sZSmG-uQkZdsS/view?usp=drivesdk"><span class="tag">Geografi</span> Kunci</a>
+            </div>
+          </details>
+        </div>
+
+      </div>
+
+      <div class="foot">Tambahan link lain dari daftar panjang bisa dimasukkan kemudian. Semua tautan otomatis <strong>dibuka di tab baru</strong>.</div>
+    </section>
+
+    <!-- GALLERY / GAMBAR -->
+    <section id="gallery" class="gallery">
+      <div class="section">
+        <h1>Galeri Gambar (gambar1.jpg – gambar7.jpg)</h1>
+        <p>Geser pakai tombol ◀ ▶ atau klik thumbnail. <a href="#" id="backHomeInline">Kembali ke Home</a></p>
+      </div>
+      <div class="card viewer">
+        <div class="frame">
+          <button class="navbtn prev" id="prevBtn" aria-label="Sebelumnya">◀</button>
+          <img id="mainImg" alt="Gambar" src="gambar1.jpg" />
+          <button class="navbtn next" id="nextBtn" aria-label="Berikutnya">▶</button>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ====== Router sederhana (Home <-> Gallery) ======
+    const homeEl = document.getElementById('home');
+    const galEl = document.getElementById('gallery');
+    const btnHome = document.getElementById('btnHome');
+    const btnGallery = document.getElementById('btnGallery');
+    const backHomeInline = document.getElementById('backHomeInline');
+
+    function showHome(){ homeEl.classList.add('active'); galEl.classList.remove('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+    function showGallery(){ galEl.classList.add('active'); homeEl.classList.remove('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+
+    btnHome.addEventListener('click', showHome);
+    btnGallery.addEventListener('click', showGallery);
+    backHomeInline.addEventListener('click', (e)=>{ e.preventDefault(); showHome();});
+
+    // ====== Gallery logic ======
+    const total = 7;
+    let idx = 1; // start from 1
+
+    const mainImg = document.getElementById('mainImg');
+    const thumbs = document.getElementById('thumbs');
+
+    function srcFor(i){ return `gambar${i}.jpg`; }
+
+    function renderThumbs(){
+      thumbs.innerHTML = '';
+      for(let i=1;i<=total;i++){
+        const t = document.createElement('img');
+        t.src = srcFor(i);
+        t.alt = `gambar${i}`;
+        if(i===idx) t.classList.add('active');
+        t.addEventListener('click',()=>{ idx = i; updateMain(); renderThumbs(); });
+        thumbs.appendChild(t);
+      }
+    }
+
+    function updateMain(){
+      mainImg.src = srcFor(idx);
+      mainImg.alt = `gambar${idx}`;
+    }
+
+    document.getElementById('prevBtn').addEventListener('click',()=>{
+      idx = (idx-2+total)%total + 1; // wrap backward
+      updateMain(); renderThumbs();
+    });
+    document.getElementById('nextBtn').addEventListener('click',()=>{
+      idx = (idx%total)+1; // wrap forward
+      updateMain(); renderThumbs();
+    });
+
+    // init thumbs
+    renderThumbs();
+
+    // ====== Force all anchors to open new tab (safety) ======
+    document.querySelectorAll('a').forEach(a=>{
+      if(a.getAttribute('target') !== '_blank'){
+        a.setAttribute('target','_blank');
+        a.setAttribute('rel','noopener');
+      }
+    });
+  </script>
+</body>
+</html>
